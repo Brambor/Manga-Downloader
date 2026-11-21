@@ -2,7 +2,7 @@ import download_abstract
 import html_to_url
 
 url = "https://dandadanmanga.net/"
-url_chapter_common = "https://ww3.dandadanmanga.net/manga/"
+url_chapter_common = "https://ww5.dandadanmanga.net/manga/"
 folder = "DanDaDan"
 
 def img_srcs_from_page(webpage_read):

@@ -7,7 +7,7 @@ folder = "Chainsaw Man"
 
 def img_srcs_from_page(webpage_read):
 	# first pannel is there twice, so take just one
-	parts = webpage_read.split('<meta property="og:image" content="')[2:]
+	parts = webpage_read.split('decoding="async" src="')[1:]
 	pic_urls = tuple(p.split('"')[0] for p in parts)
 	return pic_urls
 
