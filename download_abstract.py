@@ -105,9 +105,11 @@ def worker_UI(goal, q_finished, chapter_names, PR):
 	goal_list     = [None for _ in range(goal)]
 	failed_list   = [0    for _ in range(goal)]
 	while True:
-		# update all waiting data
+		items = [q_finished.get()]
 		while not q_finished.empty():
-			i_chapter, goal, finished, failed = q_finished.get()
+			items.append(q_finished.get())
+		# update all waiting data
+		for i_chapter, goal, finished, failed in items:
 			failed_list[i_chapter] += failed
 			if failed:
 				with lock:
@@ -115,11 +117,12 @@ def worker_UI(goal, q_finished, chapter_names, PR):
 
 			finished_list[i_chapter] += finished
 			goal_list[i_chapter] = goal
-
-			q_finished.task_done()
 		# print data
 		with lock:
 			PR.print_data(finished_list, goal_list, failed_list, chapter_names)
+		# signal after print, otherwise join ends program and print is after
+		for _ in items:
+			q_finished.task_done()
 
 # PROGRAM
 def program(
