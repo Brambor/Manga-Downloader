@@ -10,6 +10,7 @@ from urllib.request import Request, urlopen
 
 from progress import ProgressRectangles
 import html_to_url
+from debug import debug, debug_file
 
 # allow quit with ctrl+C
 signal.signal(signal.SIGINT, signal.SIG_DFL)
@@ -45,7 +46,9 @@ def worker_get_urls(path, url, i_start, i_end, fnc_img_srcs_from_page, fnc_url_t
 	while True:
 		i_chapter, chapter_url = q_chapter_url.get()
 
-		webpage_read = myrequest(absolute_url(url, chapter_url)).decode("utf-8")
+		chu = absolute_url(url, chapter_url)
+		webpage_read = myrequest(chu).decode("utf-8")
+		debug_file(chu+"\n"+webpage_read, "url_chapter.html")
 
 		pic_urls = fnc_img_srcs_from_page(webpage_read)
 
@@ -161,8 +164,10 @@ def program(
 		PR.print_message("url invalid / not connected to internet")
 		return
 	all_chapters_html = page_object.decode("utf-8")
+	debug_file(url+"\n"+all_chapters_html, "url_html.html")
 
 	chapter_urls = fnc_chapters_html_to_chapter_urls(all_chapters_html)
+	debug(chapter_urls)
 	i_start = html_to_url.equal_until(chapter_urls)
 	i_end = html_to_url.equal_since(chapter_urls)
 

@@ -6,6 +6,7 @@ from datetime import datetime
 from math import ceil
 
 from show_hide_cursor import show_cursor, hide_cursor
+from debug import PRINT_GRID
 
 colorama.init()
 
@@ -103,6 +104,7 @@ class ProgressRectangles():
 		self.print_data(self.last_finished, self.last_goal, self.last_failed, self.last_names)
 
 	def print_data(self, finished, goal, failed, chapter_names):
+		if not PRINT_GRID: return
 		self.choose_mode()
 		hide_cursor()
 		ter_size = os.get_terminal_size()

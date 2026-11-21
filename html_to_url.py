@@ -1,5 +1,7 @@
 from urllib.parse import urljoin
 
+from debug import debug
+
 def url_to_chapter_name(chapter_url, i_start, i_end=None):
 	chapter = chapter_url[i_start:i_end]
 	if "-" in chapter:
@@ -52,5 +54,6 @@ def chapter_to_urls_generator(url_chapter_common, ignore_chapters=[]):
 			i_start = equal_until(chapter_urls)
 			chapter_urls = [u for u in chapter_urls if u[i_start:] not in ignore_chapters]
 		# sort
+		debug("chapter_urls", chapter_urls)
 		return sorted(chapter_urls, key=manga_sort_generator(equal_until(chapter_urls), equal_since(chapter_urls)))
 	return chapters_html_to_chapter_urls
