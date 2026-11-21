@@ -143,6 +143,8 @@ def program(
 	fnc_chapters_html_to_chapter_urls,
 	fnc_url_to_chapter_name,
 	fnc_img_srcs_from_page,
+	# n of workers downloading the images
+	workers_get_pic = 100,
 ):
 	"""
 	request the url to get individual chapters,
@@ -172,8 +174,6 @@ def program(
 	i_end = html_to_url.equal_since(chapter_urls)
 
 	# PARAMETERS
-	# n of workers downloading the images
-	workers_get_pic = 100
 	# n of workers scraping image urls from each chapter
 	worker_get_pic_url = ceil(workers_get_pic / 18)
 	# max n of stored image urls before url scrapers wait
