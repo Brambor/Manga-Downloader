@@ -5,6 +5,7 @@ import threading
 
 from datetime import datetime
 from math import ceil
+from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 from progress import ProgressRectangles
@@ -26,8 +27,16 @@ def myrequest(url):
 			tries_left -= 1
 	return None
 
+def absolute_url(base, maybe_rel):
+	if maybe_rel[0] == "h": # http/s
+		return maybe_rel
+	return urljoin(base, maybe_rel)
+
 #q_chapter_url items: (i_chapter, chapter_url)
-def worker_get_urls(path, i_start, fnc_img_srcs_from_page, fnc_url_to_chapter_name,
+"""
+In case urls are relative, provide base url.
+"""
+def worker_get_urls(path, url, i_start, i_end, fnc_img_srcs_from_page, fnc_url_to_chapter_name,
 	q_chapter_url, q_pic_url, q_finished
 ):
 	"""
@@ -36,7 +45,7 @@ def worker_get_urls(path, i_start, fnc_img_srcs_from_page, fnc_url_to_chapter_na
 	while True:
 		i_chapter, chapter_url = q_chapter_url.get()
 
-		webpage_read = myrequest(chapter_url).decode("utf-8")
+		webpage_read = myrequest(absolute_url(url, chapter_url)).decode("utf-8")
 
 		pic_urls = fnc_img_srcs_from_page(webpage_read)
 
@@ -44,7 +53,7 @@ def worker_get_urls(path, i_start, fnc_img_srcs_from_page, fnc_url_to_chapter_na
 
 		goal = len(pic_urls)
 
-		folder = f"{path}/{fnc_url_to_chapter_name(chapter_url, i_start)}"
+		folder = f"{path}/{fnc_url_to_chapter_name(chapter_url, i_start, i_end)}"
 		if not os.path.exists(folder):
 			os.makedirs(folder)
 		for i_panel, pic_url in enumerate(pic_urls):
@@ -155,6 +164,7 @@ def program(
 
 	chapter_urls = fnc_chapters_html_to_chapter_urls(all_chapters_html)
 	i_start = html_to_url.equal_until(chapter_urls)
+	i_end = html_to_url.equal_since(chapter_urls)
 
 	# PARAMETERS
 	# n of workers downloading the images
@@ -173,7 +183,7 @@ def program(
 	for i in range(worker_get_pic_url):
 		threading.Thread(
 			target=worker_get_urls,
-			args=(path, i_start, fnc_img_srcs_from_page, fnc_url_to_chapter_name,
+			args=(path, url, i_start, i_end, fnc_img_srcs_from_page, fnc_url_to_chapter_name,
 				q_chapter_url, q_pic_url, q_finished),
 			daemon=True
 		).start()
@@ -186,7 +196,7 @@ def program(
 		).start()
 
 	# A single printing thread.
-	names = tuple(fnc_url_to_chapter_name(chapter_url, i_start) for chapter_url in chapter_urls)
+	names = tuple(fnc_url_to_chapter_name(chapter_url, i_start, i_end) for chapter_url in chapter_urls)
 	threading.Thread(
 		target=worker_UI,
 		args=(len(chapter_urls), q_finished, names, PR),
