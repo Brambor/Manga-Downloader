@@ -37,11 +37,18 @@ print(f"{now(t0)} will create pdf from {folder}")
 
 path = "{}/{}/{}".format(os.getcwd(), "downloaded", folder)
 
+merger = PdfWriter()
 file_paths = []
+i = 0
 for chapter in os.listdir(path):
+	merger.add_outline_item(
+		title=f"Chapter {chapter}",
+		page_number=i,
+	)
 	for file in os.listdir(f"{path}/{chapter}"):
 		file_paths.append(f"{path}/{chapter}/{file}")
-print(f"{now(t0)} listed {len(file_paths)} file_paths")
+		i += 1
+print(f"{now(t0)} listed {i} file_paths")
 
 partial_pdf_folder = "{}/partial_pdf/{}".format(os.getcwd(), folder)
 partial_pdf_paths = []
@@ -61,7 +68,6 @@ for i in range(ceil(len(file_paths)/batch)):
 
 pdf_folder = "{}/{}".format(os.getcwd(), "pdf")
 pdf_path = "{}/{}".format(pdf_folder, f"{folder}.pdf")
-merger = PdfWriter()
 for i, pdf in enumerate(partial_pdf_paths):
 	print(f"{now(t0)} merging pdfs: {i+1}/{len(partial_pdf_paths)}")
 	merger.append(pdf)

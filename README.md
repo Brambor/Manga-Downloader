@@ -28,3 +28,5 @@ Note: Python consumes too much memory when done in one swoop (watching the RAM u
 at `pdf/DanDaDan.pdf`.
 5. After finishing, the `partial_pdf` folder can be safely deleted.
 Even if left untouched, it will not be reused.
+
+Tip: Download a cover image and save it as `DanDaDan/000/000.jpg`, it will then be the first page.
