@@ -7,6 +7,8 @@ from pypdf import PdfWriter
 #folder = "frieren"
 folder = "DanDaDan"
 #folder = "Chainsaw Man"
+#folder = "Olympia of Infidelity"
+#folder = "Villains Are Destined to Die"
 #folder = "Yamada to lvl 999"
 batch = 100
 
