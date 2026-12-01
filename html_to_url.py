@@ -1,3 +1,4 @@
+import re
 from urllib.parse import urljoin
 
 from debug import debug
@@ -48,8 +49,8 @@ def manga_sort_generator(i_start, i_end=None):
 def chapter_to_urls_generator(url_chapter_common, ignore_chapters=[]):
 	def chapters_html_to_chapter_urls(all_chapters_html):
 		# set to remove duplicities
-		chapter_urls = set(p.split("/")[0] for p in all_chapters_html.split(url_chapter_common)[1:])
-		chapter_urls = [urljoin(url_chapter_common, ch) for ch in chapter_urls]
+		chapter_urls = list(set(url_chapter_common+re.split('[/"]', p)[0]
+			for p in all_chapters_html.split(url_chapter_common)[1:]))
 		if ignore_chapters:
 			i_start = equal_until(chapter_urls)
 			i_end = equal_since(chapter_urls)
