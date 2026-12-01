@@ -1,12 +1,10 @@
-from urllib.parse import urljoin
-
 import download_abstract
 import html_to_url
 
 url = "https://www.mgeko.cc/manga/yamada-kun-to-lv999-no-koi-wo-suru/all-chapters/"
 url_chapter_common = "/reader/en/"
 folder = "Yamada to lvl 999"
-ignore_chapters = ("0-eng-li",)  # 0-eng-li = 28-eng-li
+ignore_chapters = ("0",)  # 0 = 28
 
 def img_srcs_from_page(webpage_read):
 	# :-2 to exclude credits.jpg at the end
